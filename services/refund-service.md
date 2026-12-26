@@ -11,7 +11,7 @@ Decides refund requests: reason, 30-day window, instant approval under 2,000 or 
 - [[payment.refund_payout]]: A refund that refund-service approved instantly (under 2,000) is paid back to the customer's card at once; every other refund is paid out only after a manager approves it.
 - [[refund.reason_required]]: Every refund request has a reason (DAMAGED, WRONG_ITEM, NOT_DELIVERED or OTHER), and OTHER needs a note; otherwise it is REJECTED_MISSING_REASON.
 - [[refund.window_days]]: A refund can be requested up to 30 days after the order date (day 30 included); later requests are REJECTED_WINDOW_EXPIRED.
-- [[refund.instant_under_2000]]: A refund under 2,000 that passes the reason and 30-day checks is approved at once (APPROVED_INSTANT) and paid out immediately; payment-service uses the same 2,000 limit.
+- [[refund.instant_under_2000]]: A refund under 2,000 that passes the reason and 30-day checks is approved at once (APPROVED_INSTANT), with no manager review.
 - [[refund.manager_review]]: A refund of 2,000 or more waits for a manager's review (PENDING_REVIEW).
 
 ## Story history

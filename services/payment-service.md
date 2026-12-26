@@ -16,7 +16,7 @@ Takes card payments for orders, retries failed charges, holds big orders for man
 - [[payment.manager_approval_over_50000]]: An order over 50,000 is not charged until a manager approves it; until then the payment is AWAITING_APPROVAL. Orders of 50,000 or less are charged as before.
 - [[payment.refund_payout]]: A refund that refund-service approved instantly (under 2,000) is paid back to the customer's card at once; every other refund is paid out only after a manager approves it.
 - [[contract.post_payments_returns_status]]: Contract between checkout-service and payment-service: POST /payments takes the order and returns only the payment status as a plain value (PAID, PAYMENT_FAILED, VERIFICATION_REQUIRED or AWAITING_APPROVAL). checkout-service reads the response body as that status; changing the response shape breaks checkout.
-- [[refund.instant_under_2000]]: A refund under 2,000 that passes the reason and 30-day checks is approved at once (APPROVED_INSTANT) and paid out immediately; payment-service uses the same 2,000 limit.
+- [[refund.instant_under_2000]]: A refund under 2,000 that passes the reason and 30-day checks is approved at once (APPROVED_INSTANT), with no manager review.
 
 ## Story history
 

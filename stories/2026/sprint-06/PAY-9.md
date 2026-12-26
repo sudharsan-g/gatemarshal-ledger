@@ -6,6 +6,7 @@
 
 ## Rules
 
+- [[payment.max_attempts]]
 - [[payment.timeout_backoff]]
 
 ## Story
