@@ -10,7 +10,7 @@
       "squad": "Payments",
       "tech_lead": "Vikram Shah",
       "summary": "Takes card payments for orders, retries failed charges, holds big orders for manager approval and pays out approved refunds.",
-      "head": "758c57390428fbad4fc10501599cd8f9683ef082",
+      "head": "9307dc132beb4e7eecee7110045e81e8cee2b716",
       "rules": [
         "payment.charge_confirmed_order",
         "payment.verified_card_only",
@@ -20,7 +20,9 @@
         "payment.manager_approval_over_50000",
         "payment.refund_payout",
         "contract.post_payments_returns_status",
-        "refund.instant_under_2000"
+        "refund.instant_under_2000",
+        "payment.confirmation_transaction_id",
+        "payment.confirmation_card_last4"
       ],
       "stories": [
         "PAY-1",
@@ -31,7 +33,8 @@
         "PAY-9",
         "PAY-10",
         "PAY-11",
-        "REF-9"
+        "REF-9",
+        "PAY-12"
       ],
       "node": "services/payment-service.md"
     },
@@ -498,6 +501,53 @@
         "payment.refund_payout"
       ],
       "node": "stories/2026/sprint-07/REF-9.md"
+    },
+    {
+      "key": "PAY-12",
+      "summary": "Show payment details on the order confirmation page",
+      "service": "payment-service",
+      "sprint": 8,
+      "epic": null,
+      "status": "Done",
+      "resolution": "Merged; 2 drifts accepted (accepted by @sganes14); recorded by GateMarshal",
+      "checked_by_gatemarshal": true,
+      "pull_request": {
+        "number": 14,
+        "url": "https://github.com/sudharsan-g/payment-service/pull/14"
+      },
+      "rules": [
+        "contract.post_payments_returns_status",
+        "payment.confirmation_transaction_id",
+        "payment.confirmation_card_last4"
+      ],
+      "node": "stories/2026/sprint-08/PAY-12.md",
+      "verdict": "drift",
+      "checked_commit": "4d867dbef0335d241ee8030ee88e91b3d6f4b0f4",
+      "merged_commit": "9307dc132beb4e7eecee7110045e81e8cee2b716",
+      "merged_on": "2026-12-27",
+      "fixed_drifts": [],
+      "accepted_drifts": [
+        {
+          "title": "Payment response no longer a plain status, which breaks checkout",
+          "type": "extra",
+          "rule_key": "contract.post_payments_returns_status",
+          "by": "@sganes14",
+          "reason": "test of the ledger writer: checkout moves to the new response in a later story",
+          "at": "2026-12-27T17:51:18.080223200Z",
+          "commit": "4d867dbef0335d241ee8030ee88e91b3d6f4b0f4"
+        },
+        {
+          "title": "Transaction ID is built from the order number, not taken from the charge",
+          "type": "changed",
+          "rule_key": "payment.confirmation_transaction_id",
+          "by": "@sganes14",
+          "reason": "support finds payments by order number for now",
+          "at": "2026-12-27T17:51:41.211827100Z",
+          "commit": "4d867dbef0335d241ee8030ee88e91b3d6f4b0f4"
+        }
+      ],
+      "open_drifts": [],
+      "release_note": "The payment service will supply a transaction ID for paid orders and the card's last 4 digits for the order confirmation page. As it stands, the new response format breaks checkout's reading of payment results unless checkout is updated at the same time, so customers could be charged but see checkout fail. The transaction ID shown is derived from the order number and may not match the payment gateway's own reference."
     }
   ],
   "rules": [
@@ -705,29 +755,40 @@
     },
     {
       "key": "contract.post_payments_returns_status",
-      "statement": "Contract between checkout-service and payment-service: POST /payments takes the order and returns only the payment status as a plain value (PAID, PAYMENT_FAILED, VERIFICATION_REQUIRED or AWAITING_APPROVAL). checkout-service reads the response body as that status; changing the response shape breaks checkout.",
+      "statement": "POST /payments now returns an object with the payment status, transaction ID and card's last 4 digits, instead of only the status as a plain value.",
       "service": "payment-service",
       "services": [
         "payment-service",
         "checkout-service"
       ],
-      "story_key": "CHK-11",
+      "story_key": "PAY-12",
       "status": "current",
       "source": "merged_pr",
       "code_ref": {
         "file": "src/main/java/com/shopflow/payment/PaymentController.java",
-        "start_line": 18,
-        "end_line": 21,
-        "commit": "758c57390428fbad4fc10501599cd8f9683ef082",
-        "url": "https://github.com/sudharsan-g/payment-service/blob/758c57390428fbad4fc10501599cd8f9683ef082/src/main/java/com/shopflow/payment/PaymentController.java#L18-L21"
+        "start_line": 20,
+        "end_line": 22,
+        "commit": "4d867dbef0335d241ee8030ee88e91b3d6f4b0f4",
+        "url": "https://github.com/sudharsan-g/payment-service/blob/4d867dbef0335d241ee8030ee88e91b3d6f4b0f4/src/main/java/com/shopflow/payment/PaymentController.java#L20-L22"
       },
       "timeline": [
         {
           "story_key": "CHK-11",
           "statement": "Contract between checkout-service and payment-service: POST /payments takes the order and returns only the payment status as a plain value (PAID, PAYMENT_FAILED, VERIFICATION_REQUIRED or AWAITING_APPROVAL). checkout-service reads the response body as that status; changing the response shape breaks checkout.",
+          "status": "superseded"
+        },
+        {
+          "story_key": "PAY-12",
+          "statement": "POST /payments now returns an object with the payment status, transaction ID and card's last 4 digits, instead of only the status as a plain value.",
           "status": "current"
         }
-      ]
+      ],
+      "accepted_drift": {
+        "story_key": "PAY-12",
+        "what": "Payment response no longer a plain status, which breaks checkout.",
+        "by": "@sganes14",
+        "reason": "test of the ledger writer: checkout moves to the new response in a later story"
+      }
     },
     {
       "key": "checkout.total_is_subtotal_minus_discount",
@@ -1079,6 +1140,62 @@
           "status": "current"
         }
       ]
+    },
+    {
+      "key": "payment.confirmation_transaction_id",
+      "statement": "When a payment is PAID, a transaction ID made of \"txn-\" plus the order number is returned; for any other status no transaction ID is returned.",
+      "service": "payment-service",
+      "services": [
+        "payment-service"
+      ],
+      "story_key": "PAY-12",
+      "status": "current",
+      "source": "merged_pr",
+      "timeline": [
+        {
+          "story_key": "PAY-12",
+          "statement": "When a payment is PAID, a transaction ID made of \"txn-\" plus the order number is returned; for any other status no transaction ID is returned.",
+          "status": "current"
+        }
+      ],
+      "code_ref": {
+        "file": "src/main/java/com/shopflow/payment/PaymentResult.java",
+        "start_line": 7,
+        "end_line": 7,
+        "commit": "4d867dbef0335d241ee8030ee88e91b3d6f4b0f4",
+        "url": "https://github.com/sudharsan-g/payment-service/blob/4d867dbef0335d241ee8030ee88e91b3d6f4b0f4/src/main/java/com/shopflow/payment/PaymentResult.java#L7"
+      },
+      "accepted_drift": {
+        "story_key": "PAY-12",
+        "what": "Transaction ID is built from the order number, not taken from the charge.",
+        "by": "@sganes14",
+        "reason": "support finds payments by order number for now"
+      }
+    },
+    {
+      "key": "payment.confirmation_card_last4",
+      "statement": "At most the last 4 digits of the card are returned for the confirmation page; nothing is returned if fewer than 4 digits are available.",
+      "service": "payment-service",
+      "services": [
+        "payment-service"
+      ],
+      "story_key": "PAY-12",
+      "status": "current",
+      "source": "merged_pr",
+      "timeline": [
+        {
+          "story_key": "PAY-12",
+          "statement": "At most the last 4 digits of the card are returned for the confirmation page; nothing is returned if fewer than 4 digits are available.",
+          "status": "current"
+        }
+      ],
+      "code_ref": {
+        "file": "src/main/java/com/shopflow/payment/PaymentResult.java",
+        "start_line": 12,
+        "end_line": 17,
+        "commit": "4d867dbef0335d241ee8030ee88e91b3d6f4b0f4",
+        "url": "https://github.com/sudharsan-g/payment-service/blob/4d867dbef0335d241ee8030ee88e91b3d6f4b0f4/src/main/java/com/shopflow/payment/PaymentResult.java#L12-L17"
+      }
     }
   ]
 }
