@@ -4,7 +4,7 @@ Takes card payments for orders, retries failed charges, holds big orders for man
 
 - Squad: Payments · Tech lead: Vikram Shah
 - Baseline: GateMarshal was installed at the start of sprint 6. Rules from sprints 1-5 were read from the code on that day (T39 baseline) and confirmed by each squad's tech lead.
-- Ledger built from main at `758c573`
+- Ledger built from main at `67f4b22`
 
 ## Current rules
 
@@ -15,7 +15,7 @@ Takes card payments for orders, retries failed charges, holds big orders for man
 - [[payment.failure_notice]]: After the last failed attempt the customer is told the payment failed, why in plain words (declined, timeout or verification needed), and the gateway's error code for support.
 - [[payment.manager_approval_over_50000]]: An order over 50,000 is not charged until a manager approves it; until then the payment is AWAITING_APPROVAL. Orders of 50,000 or less are charged as before.
 - [[payment.refund_payout]]: A refund that refund-service approved instantly (under 2,000) is paid back to the customer's card at once; every other refund is paid out only after a manager approves it.
-- [[contract.post_payments_returns_status]]: Contract between checkout-service and payment-service: POST /payments takes the order and returns only the payment status as a plain value (PAID, PAYMENT_FAILED, VERIFICATION_REQUIRED or AWAITING_APPROVAL). checkout-service reads the response body as that status; changing the response shape breaks checkout.
+- [[contract.post_payments_returns_status]]: POST /payments takes the order and returns an object with the payment status, transaction ID and card's last 4 digits, no longer the status alone as a plain value.
 - [[refund.instant_under_2000]]: A refund under 2,000 that passes the reason and 30-day checks is approved at once (APPROVED_INSTANT), with no manager review.
 
 ## Story history
@@ -29,3 +29,9 @@ Takes card payments for orders, retries failed charges, holds big orders for man
 - Sprint 7: [[PAY-10]] Faster checkout for returning customers
 - Sprint 7: [[PAY-11]] Show the decline reason to the customer
 - Sprint 7: [[REF-9]] Pay out instantly approved refunds at once
+- Sprint 8: [[PAY-12]] Show payment details on the order confirmation page
+
+## Awaiting confirmation
+
+- [[payment.confirmation_transaction_id]]: When the payment is PAID, a transaction ID made of "txn-" plus the order number is returned; for any other status no transaction ID is returned.
+- [[payment.confirmation_card_last4]]: At most the last 4 digits of the card are returned for the confirmation page, never the full number.
