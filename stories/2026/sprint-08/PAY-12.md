@@ -8,7 +8,7 @@
 
 - [[contract.post_payments_returns_status]]
 - [[payment.confirmation_transaction_id]] (awaiting confirmation)
-- [[payment.confirmation_card_last4]] (awaiting confirmation)
+- [[payment.confirmation_card_last4]]
 
 ## Story
 

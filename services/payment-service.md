@@ -34,4 +34,3 @@ Takes card payments for orders, retries failed charges, holds big orders for man
 ## Awaiting confirmation
 
 - [[payment.confirmation_transaction_id]]: When the payment is PAID, a transaction ID made of "txn-" plus the order number is returned; for any other status no transaction ID is returned.
-- [[payment.confirmation_card_last4]]: At most the last 4 digits of the card are returned for the confirmation page, never the full number.

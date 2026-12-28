@@ -1,8 +1,6 @@
 # payment.confirmation_card_last4
 
-**Awaiting confirmation** (from [[PAY-12]]): At most the last 4 digits of the card are returned for the confirmation page, never the full number.
-
-New to the ledger: drift checks use it once a tech lead confirms it.
+**Dropped** (from [[PAY-12]]) by @sganes14 on 2026-12-28: "testing T30". As extracted: At most the last 4 digits of the card are returned for the confirmation page, never the full number.
 
 - Service: [[payment-service]]
 - Code: [`src/main/java/com/shopflow/payment/PaymentResult.java` lines 12-17](https://github.com/sudharsan-g/payment-service/blob/4d867dbef0335d241ee8030ee88e91b3d6f4b0f4/src/main/java/com/shopflow/payment/PaymentResult.java#L12-L17)
@@ -19,4 +17,4 @@ New to the ledger: drift checks use it once a tech lead confirms it.
 
 ## Timeline
 
-- Sprint 8, [[PAY-12]] (awaiting_confirmation): At most the last 4 digits of the card are returned for the confirmation page, never the full number.
+- Sprint 8, [[PAY-12]] (dropped): At most the last 4 digits of the card are returned for the confirmation page, never the full number.

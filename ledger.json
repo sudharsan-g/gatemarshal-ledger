@@ -1150,13 +1150,13 @@
         "payment-service"
       ],
       "story_key": "PAY-12",
-      "status": "awaiting_confirmation",
+      "status": "dropped",
       "source": "merged_pr",
       "timeline": [
         {
           "story_key": "PAY-12",
           "statement": "At most the last 4 digits of the card are returned for the confirmation page, never the full number.",
-          "status": "awaiting_confirmation"
+          "status": "dropped"
         }
       ],
       "code_ref": {
@@ -1165,6 +1165,11 @@
         "end_line": 17,
         "commit": "4d867dbef0335d241ee8030ee88e91b3d6f4b0f4",
         "url": "https://github.com/sudharsan-g/payment-service/blob/4d867dbef0335d241ee8030ee88e91b3d6f4b0f4/src/main/java/com/shopflow/payment/PaymentResult.java#L12-L17"
+      },
+      "dropped": {
+        "by": "@sganes14",
+        "on": "2026-12-28",
+        "reason": "testing T30"
       }
     }
   ]
