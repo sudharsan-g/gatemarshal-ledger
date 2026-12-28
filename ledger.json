@@ -258,7 +258,11 @@
       "rules": [
         "checkout.awaiting_approval_over_50000"
       ],
-      "node": "stories/2026/sprint-06/CHK-6.md"
+      "node": "stories/2026/sprint-06/CHK-6.md",
+      "verdict": "no_drift",
+      "fixed_drifts": [],
+      "accepted_drifts": [],
+      "open_drifts": []
     },
     {
       "key": "CHK-7",
@@ -276,7 +280,11 @@
       "rules": [
         "checkout.phone_valid_indian_mobile"
       ],
-      "node": "stories/2026/sprint-06/CHK-7.md"
+      "node": "stories/2026/sprint-06/CHK-7.md",
+      "verdict": "no_drift",
+      "fixed_drifts": [],
+      "accepted_drifts": [],
+      "open_drifts": []
     },
     {
       "key": "CHK-9",
@@ -295,7 +303,11 @@
         "checkout.stock_reserved_at_add_to_cart",
         "checkout.reserved_stock_not_sold_twice"
       ],
-      "node": "stories/2026/sprint-06/CHK-9.md"
+      "node": "stories/2026/sprint-06/CHK-9.md",
+      "verdict": "no_drift",
+      "fixed_drifts": [],
+      "accepted_drifts": [],
+      "open_drifts": []
     },
     {
       "key": "PAY-7",
@@ -314,7 +326,11 @@
         "payment.max_attempts",
         "payment.failure_notice"
       ],
-      "node": "stories/2026/sprint-06/PAY-7.md"
+      "node": "stories/2026/sprint-06/PAY-7.md",
+      "verdict": "no_drift",
+      "fixed_drifts": [],
+      "accepted_drifts": [],
+      "open_drifts": []
     },
     {
       "key": "PAY-8",
@@ -332,7 +348,11 @@
       "rules": [
         "payment.manager_approval_over_50000"
       ],
-      "node": "stories/2026/sprint-06/PAY-8.md"
+      "node": "stories/2026/sprint-06/PAY-8.md",
+      "verdict": "no_drift",
+      "fixed_drifts": [],
+      "accepted_drifts": [],
+      "open_drifts": []
     },
     {
       "key": "PAY-9",
@@ -351,7 +371,13 @@
         "payment.max_attempts",
         "payment.timeout_backoff"
       ],
-      "node": "stories/2026/sprint-06/PAY-9.md"
+      "node": "stories/2026/sprint-06/PAY-9.md",
+      "verdict": "drift",
+      "fixed_drifts": [
+        "Timeouts retried forever"
+      ],
+      "accepted_drifts": [],
+      "open_drifts": []
     },
     {
       "key": "REF-5",
@@ -369,7 +395,11 @@
       "rules": [
         "refund.window_days"
       ],
-      "node": "stories/2026/sprint-06/REF-5.md"
+      "node": "stories/2026/sprint-06/REF-5.md",
+      "verdict": "no_drift",
+      "fixed_drifts": [],
+      "accepted_drifts": [],
+      "open_drifts": []
     },
     {
       "key": "REF-6",
@@ -387,7 +417,11 @@
       "rules": [
         "refund.reason_required"
       ],
-      "node": "stories/2026/sprint-06/REF-6.md"
+      "node": "stories/2026/sprint-06/REF-6.md",
+      "verdict": "no_drift",
+      "fixed_drifts": [],
+      "accepted_drifts": [],
+      "open_drifts": []
     },
     {
       "key": "CHK-10",
@@ -405,7 +439,13 @@
       "rules": [
         "checkout.loyalty_discount"
       ],
-      "node": "stories/2026/sprint-07/CHK-10.md"
+      "node": "stories/2026/sprint-07/CHK-10.md",
+      "verdict": "drift",
+      "fixed_drifts": [
+        "2,000 cap not in code"
+      ],
+      "accepted_drifts": [],
+      "open_drifts": []
     },
     {
       "key": "CHK-11",
@@ -424,7 +464,11 @@
         "contract.post_payments_returns_status",
         "checkout.confirmed_only_when_paid"
       ],
-      "node": "stories/2026/sprint-07/CHK-11.md"
+      "node": "stories/2026/sprint-07/CHK-11.md",
+      "verdict": "no_drift",
+      "fixed_drifts": [],
+      "accepted_drifts": [],
+      "open_drifts": []
     },
     {
       "key": "PAY-10",
@@ -442,7 +486,11 @@
       "rules": [
         "payment.verified_card_only"
       ],
-      "node": "stories/2026/sprint-07/PAY-10.md"
+      "node": "stories/2026/sprint-07/PAY-10.md",
+      "verdict": "needs_clarification",
+      "fixed_drifts": [],
+      "accepted_drifts": [],
+      "open_drifts": []
     },
     {
       "key": "PAY-11",
@@ -460,7 +508,21 @@
       "rules": [
         "payment.failure_notice"
       ],
-      "node": "stories/2026/sprint-07/PAY-11.md"
+      "node": "stories/2026/sprint-07/PAY-11.md",
+      "verdict": "drift",
+      "fixed_drifts": [],
+      "accepted_drifts": [
+        {
+          "title": "Also shows the raw gateway error code",
+          "type": "extra",
+          "rule_key": "payment.failure_notice",
+          "by": "Vikram Shah (TL)",
+          "reason": "Support needs the gateway code to look the case up.",
+          "at": null,
+          "commit": null
+        }
+      ],
+      "open_drifts": []
     },
     {
       "key": "REF-8",
@@ -479,7 +541,11 @@
         "refund.instant_under_2000",
         "refund.manager_review"
       ],
-      "node": "stories/2026/sprint-07/REF-8.md"
+      "node": "stories/2026/sprint-07/REF-8.md",
+      "verdict": "no_drift",
+      "fixed_drifts": [],
+      "accepted_drifts": [],
+      "open_drifts": []
     },
     {
       "key": "REF-9",
@@ -497,7 +563,13 @@
       "rules": [
         "payment.refund_payout"
       ],
-      "node": "stories/2026/sprint-07/REF-9.md"
+      "node": "stories/2026/sprint-07/REF-9.md",
+      "verdict": "drift",
+      "fixed_drifts": [
+        "Every payout held for a manager"
+      ],
+      "accepted_drifts": [],
+      "open_drifts": []
     }
   ],
   "rules": [
