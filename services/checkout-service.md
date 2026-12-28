@@ -8,7 +8,7 @@ Prices the cart, validates the customer, reserves stock in the cart and hands pa
 
 ## Current rules
 
-- [[contract.post_payments_returns_status]]: Contract between checkout-service and payment-service: POST /payments takes the order and returns only the payment status as a plain value (PAID, PAYMENT_FAILED, VERIFICATION_REQUIRED or AWAITING_APPROVAL). checkout-service reads the response body as that status; changing the response shape breaks checkout.
+- [[contract.post_payments_returns_status]]: POST /payments takes the order and returns a group of details (payment status, transaction ID and card's last 4 digits) instead of only the payment status as a plain value.
 - [[checkout.total_is_subtotal_minus_discount]]: The order total is the subtotal minus the discount.
 - [[checkout.big_order_discount]]: An order with a subtotal above 5,000 gets 10% off; orders of 5,000 or less get no big-order discount.
 - [[checkout.loyalty_discount]]: Loyalty members get an extra 5% off the subtotal on top of the big-order discount; no order gets more than 2,000 discount in total.
