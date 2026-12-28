@@ -20,7 +20,8 @@
         "payment.manager_approval_over_50000",
         "payment.refund_payout",
         "contract.post_payments_returns_status",
-        "refund.instant_under_2000"
+        "refund.instant_under_2000",
+        "payment.confirmation_transaction_id"
       ],
       "stories": [
         "PAY-1",
@@ -1119,19 +1120,19 @@
     },
     {
       "key": "payment.confirmation_transaction_id",
-      "statement": "When the payment is PAID, a transaction ID made of \"txn-\" plus the order number is returned; for any other status no transaction ID is returned.",
+      "statement": "A paid order's transaction ID is \"txn-\" plus the order number.",
       "service": "payment-service",
       "services": [
         "payment-service"
       ],
       "story_key": "PAY-12",
-      "status": "awaiting_confirmation",
+      "status": "current",
       "source": "merged_pr",
       "timeline": [
         {
           "story_key": "PAY-12",
-          "statement": "When the payment is PAID, a transaction ID made of \"txn-\" plus the order number is returned; for any other status no transaction ID is returned.",
-          "status": "awaiting_confirmation"
+          "statement": "A paid order's transaction ID is \"txn-\" plus the order number.",
+          "status": "current"
         }
       ],
       "code_ref": {
@@ -1140,6 +1141,11 @@
         "end_line": 7,
         "commit": "4d867dbef0335d241ee8030ee88e91b3d6f4b0f4",
         "url": "https://github.com/sudharsan-g/payment-service/blob/4d867dbef0335d241ee8030ee88e91b3d6f4b0f4/src/main/java/com/shopflow/payment/PaymentResult.java#L7"
+      },
+      "extracted_statement": "When the payment is PAID, a transaction ID made of \"txn-\" plus the order number is returned; for any other status no transaction ID is returned.",
+      "confirmed": {
+        "by": "@sganes14",
+        "on": "2026-12-28"
       }
     },
     {

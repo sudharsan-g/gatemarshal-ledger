@@ -17,6 +17,7 @@ Takes card payments for orders, retries failed charges, holds big orders for man
 - [[payment.refund_payout]]: A refund that refund-service approved instantly (under 2,000) is paid back to the customer's card at once; every other refund is paid out only after a manager approves it.
 - [[contract.post_payments_returns_status]]: POST /payments takes the order and returns an object with the payment status, transaction ID and card's last 4 digits, no longer the status alone as a plain value.
 - [[refund.instant_under_2000]]: A refund under 2,000 that passes the reason and 30-day checks is approved at once (APPROVED_INSTANT), with no manager review.
+- [[payment.confirmation_transaction_id]]: A paid order's transaction ID is "txn-" plus the order number.
 
 ## Story history
 
@@ -30,7 +31,3 @@ Takes card payments for orders, retries failed charges, holds big orders for man
 - Sprint 7: [[PAY-11]] Show the decline reason to the customer
 - Sprint 7: [[REF-9]] Pay out instantly approved refunds at once
 - Sprint 8: [[PAY-12]] Show payment details on the order confirmation page
-
-## Awaiting confirmation
-
-- [[payment.confirmation_transaction_id]]: When the payment is PAID, a transaction ID made of "txn-" plus the order number is returned; for any other status no transaction ID is returned.

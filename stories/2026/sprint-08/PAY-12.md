@@ -7,8 +7,8 @@
 ## Rules
 
 - [[contract.post_payments_returns_status]]
-- [[payment.confirmation_transaction_id]] (awaiting confirmation)
-- [[payment.confirmation_card_last4]]
+- [[payment.confirmation_transaction_id]]
+- [[payment.confirmation_card_last4]] (dropped)
 
 ## Story
 
